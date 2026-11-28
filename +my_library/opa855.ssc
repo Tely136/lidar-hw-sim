@@ -1,0 +1,627 @@
+component opa855
+% opa855
+% Component automatically generated from a SPICE netlist for subcircuit OPA855.
+%   MATLAB version: 26.2.
+%   Simscape Electrical version: 26.2.
+%   Simscape code generated on: 23-Nov-2026 17:10:04
+%
+% The subcircuit2ssc function does not support these SPICE parameters:
+%    r_noiseless t_abs = -273.15
+% Implement them manually to achieve complete
+% functionality. Refer to the documentation page of the blocks relevant to
+% your conversion inside the Simscape Electrical Additional Components
+% library.
+
+
+
+    nodes
+        in_ = foundation.electrical.electrical; % in_
+        in__1 = foundation.electrical.electrical; % in__1
+        out = foundation.electrical.electrical; % out
+        vcc = foundation.electrical.electrical; % vcc
+        vee = foundation.electrical.electrical; % vee
+    end
+
+    nodes(Access=protected, ExternalAccess=none)
+        n1492098 = foundation.electrical.electrical;
+        n1492108 = foundation.electrical.electrical;
+        mid = foundation.electrical.electrical;
+        n1492376 = foundation.electrical.electrical;
+        n1483677 = foundation.electrical.electrical;
+        n1483687 = foundation.electrical.electrical;
+        psrrp = foundation.electrical.electrical;
+        n1481259 = foundation.electrical.electrical;
+        n1483713 = foundation.electrical.electrical;
+        psrrn = foundation.electrical.electrical;
+        n1461236 = foundation.electrical.electrical;
+        n1461246 = foundation.electrical.electrical;
+        n1461252 = foundation.electrical.electrical;
+        cmrr = foundation.electrical.electrical;
+        n1481243 = foundation.electrical.electrical;
+        n1481253 = foundation.electrical.electrical;
+        n1483693 = foundation.electrical.electrical;
+        n1483703 = foundation.electrical.electrical;
+        n1534615 = foundation.electrical.electrical;
+        n1534625 = foundation.electrical.electrical;
+        n1534887 = foundation.electrical.electrical;
+        n1541593 = foundation.electrical.electrical;
+        n1541603 = foundation.electrical.electrical;
+        n406634 = foundation.electrical.electrical;
+        n317950 = foundation.electrical.electrical;
+        n406794 = foundation.electrical.electrical;
+        n1446217 = foundation.electrical.electrical;
+        clamp = foundation.electrical.electrical;
+        n31014 = foundation.electrical.electrical;
+        n35813 = foundation.electrical.electrical;
+        n38096 = foundation.electrical.electrical;
+        esdn = foundation.electrical.electrical;
+        esdp = foundation.electrical.electrical;
+        vimon = foundation.electrical.electrical;
+        vout_s = foundation.electrical.electrical;
+        n112292 = foundation.electrical.electrical;
+        n1534635 = foundation.electrical.electrical;
+        n1446199 = foundation.electrical.electrical;
+        n10570 = foundation.electrical.electrical;
+        n10561 = foundation.electrical.electrical;
+        vcc_b = foundation.electrical.electrical;
+        vee_b = foundation.electrical.electrical;
+        n1254860 = foundation.electrical.electrical;
+        n1492118 = foundation.electrical.electrical;
+        n25816 = foundation.electrical.electrical;
+        n11984 = foundation.electrical.electrical;
+        vcc_clp = foundation.electrical.electrical;
+        vee_clp = foundation.electrical.electrical;
+        n06456 = foundation.electrical.electrical;
+        n1490067 = foundation.electrical.electrical;
+        n11991 = foundation.electrical.electrical;
+        n1492126 = foundation.electrical.electrical;
+        n1534645 = foundation.electrical.electrical;
+        n28602 = foundation.electrical.electrical;
+        n30136 = foundation.electrical.electrical;
+        n30913 = foundation.electrical.electrical;
+        n35675 = foundation.electrical.electrical;
+        n38050 = foundation.electrical.electrical;
+        aolnet = foundation.electrical.electrical;
+        n110431 = foundation.electrical.electrical;
+        zo = foundation.electrical.electrical;
+        n749288 = foundation.electrical.electrical;
+    end
+
+    annotations
+        UILayout = [
+            UIGroup('Parasitic elements', ...
+                    specifyParasiticValues, capacitorSeriesResistance, inductorParallelConductance)
+            UIGroup('Smoothing functions', ...
+                    specifySmoothValues, aWarning, crossZero, smoothEpsilon, smoothN)
+                   ]
+    end
+
+    parameters
+        specifyParasiticValues = ee.enum.include.no;    % Specify parasitic values
+    end
+
+    parameters(ExternalAccess=none)
+        capacitorSeriesResistance = {0, 'Ohm'};    % Capacitor parasitic series resistance
+        inductorParallelConductance = {0, '1/Ohm'};    % Inductor parasitic parallel conductance
+    end
+
+    if specifyParasiticValues == ee.enum.include.yes
+        annotations
+            [capacitorSeriesResistance, inductorParallelConductance] : ExternalAccess=modify;
+        end
+    end
+
+    parameters
+        specifySmoothValues = ee.enum.include.no;    % Specify function smooth parameters
+    end
+
+    parameters(ExternalAccess=none)
+        aWarning = ee.enum.include.no;    % Include warning
+        crossZero = ee.enum.include.no;    % Zero crossing for abs(x) and sign(x)
+        smoothEpsilon = {0, '1'};    % Epsilon determines the start of the transition and the absolute error of the smoothing function in limit(x, a, b), max(x, y) and min(x, y)
+        smoothN = {1, '1'};    % The order of the smoothing function in limit(x, a, b), max(x, y) and min(x, y), typical n=1
+    end
+
+    if specifySmoothValues == ee.enum.include.yes
+        annotations
+            [aWarning, crossZero, smoothEpsilon, smoothN] : ExternalAccess=modify;
+        end
+    end
+
+    variables
+        E_E3 = {value={0,'A'},priority=priority.none};
+        E_E6 = {value={0,'A'},priority=priority.none};
+        G_G1 = {value={0,'A'},priority=priority.none};
+        G_G111 = {value={0,'A'},priority=priority.none};
+        G_G114 = {value={0,'A'},priority=priority.none};
+        G_G115 = {value={0,'A'},priority=priority.none};
+        G_G116 = {value={0,'A'},priority=priority.none};
+        G_G117 = {value={0,'A'},priority=priority.none};
+        G_G118 = {value={0,'A'},priority=priority.none};
+        G_G119 = {value={0,'A'},priority=priority.none};
+        G_G12 = {value={0,'A'},priority=priority.none};
+        G_G2 = {value={0,'A'},priority=priority.none};
+        G_G36 = {value={0,'A'},priority=priority.none};
+        G_G37 = {value={0,'A'},priority=priority.none};
+        G_G4 = {value={0,'A'},priority=priority.none};
+        G_G5 = {value={0,'A'},priority=priority.none};
+        G_G6 = {value={0,'A'},priority=priority.none};
+        G_G76 = {value={0,'A'},priority=priority.none};
+        G_G77 = {value={0,'A'},priority=priority.none};
+        G_G78 = {value={0,'A'},priority=priority.none};
+        G_G8 = {value={0,'A'},priority=priority.none};
+        G_G9 = {value={0,'A'},priority=priority.none};
+    end
+
+    components(ExternalAccess=observe)
+        C_C1A = foundation.electrical.elements.capacitor(c={26.53e-12,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C1A1 = foundation.electrical.elements.capacitor(c={2e-12,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C1A15 = foundation.electrical.elements.capacitor(c={(29.36*1e-12),'F'},r=capacitorSeriesResistance, ...
+            g={0,'1/Ohm'},vc.priority=priority.none);
+        C_C1A16 = foundation.electrical.elements.capacitor(c={(50*1e-12),'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C1A17 = foundation.electrical.elements.capacitor(c={(34.6*1e-15),'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C1A35 = foundation.electrical.elements.capacitor(c={(18.72*1e-12),'F'},r=capacitorSeriesResistance, ...
+            g={0,'1/Ohm'},vc.priority=priority.none);
+        C_C1A36 = foundation.electrical.elements.capacitor(c={(53*1e-15),'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C1A39 = foundation.electrical.elements.capacitor(c={(22.74*1e-12),'F'},r=capacitorSeriesResistance, ...
+            g={0,'1/Ohm'},vc.priority=priority.none);
+        C_C1A40 = foundation.electrical.elements.capacitor(c={(34.6*1e-15),'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C1A41 = foundation.electrical.elements.capacitor(c={4.55e-12,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C1A42 = foundation.electrical.elements.capacitor(c={2e-12,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C1A43 = foundation.electrical.elements.capacitor(c={4.55e-12,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C33 = foundation.electrical.elements.capacitor(c={1e-15,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C34 = foundation.electrical.elements.capacitor(c={1,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C35 = foundation.electrical.elements.capacitor(c={1e-15,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C44 = foundation.electrical.elements.capacitor(c={(5*1e-12),'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C47 = foundation.electrical.elements.capacitor(c={12.5e-12,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C7 = foundation.electrical.elements.capacitor(c={(1*1e-12),'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C8 = foundation.electrical.elements.capacitor(c={1e-15,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C9 = foundation.electrical.elements.capacitor(c={1e-15,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C_CMN = foundation.electrical.elements.capacitor(c={(0.6*1e-12),'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C_CMN1 = foundation.electrical.elements.capacitor(c={(0.2*1e-12),'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C_CMP = foundation.electrical.elements.capacitor(c={(0.6*1e-12),'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C_VIMON = foundation.electrical.elements.capacitor(c={1e-12,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        C_C_VOUT_S = foundation.electrical.elements.capacitor(c={1e-12,'F'},r=capacitorSeriesResistance,g={0,'1/Ohm'}, ...
+            vc.priority=priority.none);
+        I_I_B = ee.sources.current_source(dc_current={-(12*1e-06),'A'});
+        I_I_OS = ee.sources.current_source(dc_current={-(12.1*1e-06),'A'});
+        I_I_Q = ee.sources.current_source(dc_current={-(0.0164),'A'});
+        L_L1 = foundation.electrical.elements.inductor(l={(400*1e-12),'H'},r={0,'Ohm'},g=inductorParallelConductance, ...
+            i_L.priority=priority.none);
+        L_L2 = foundation.electrical.elements.inductor(l={(4*1e-09),'H'},r={0,'Ohm'},g=inductorParallelConductance, ...
+            i_L.priority=priority.none);
+        R_R1 = foundation.electrical.elements.resistor(R={10e-3,'Ohm'});
+        R_R10 = foundation.electrical.elements.resistor(R={1e-3,'Ohm'});
+        R_R107 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R108 = foundation.electrical.elements.resistor(R={1e12,'Ohm'});
+        R_R109 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R110 = foundation.electrical.elements.resistor(R={1e-3,'Ohm'});
+        R_R111 = foundation.electrical.elements.resistor(R={1e6,'Ohm'});
+        R_R112 = foundation.electrical.elements.resistor(R={1e6,'Ohm'});
+        R_R113 = foundation.electrical.elements.resistor(R={1e-3,'Ohm'});
+        R_R146 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R147 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R148 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R162 = foundation.electrical.elements.resistor(R={(5*1000),'Ohm'});
+        R_R1A = foundation.electrical.elements.resistor(R={10e3,'Ohm'});
+        R_R1A1 = foundation.electrical.elements.resistor(R={30,'Ohm'});
+        R_R1A14 = foundation.electrical.elements.resistor(R={10e3,'Ohm'});
+        R_R1A15 = foundation.electrical.elements.resistor(R={10e3,'Ohm'});
+        R_R1A16 = foundation.electrical.elements.resistor(R={2.8,'Ohm'});
+        R_R1A17 = foundation.electrical.elements.resistor(R={10e3,'Ohm'});
+        R_R1A18 = foundation.electrical.elements.resistor(R={10e3,'Ohm'});
+        R_R1A40 = foundation.electrical.elements.resistor(R={10e3,'Ohm'});
+        R_R1A41 = foundation.electrical.elements.resistor(R={7,'Ohm'});
+        R_R1A42 = foundation.electrical.elements.resistor(R={10e3,'Ohm'});
+        R_R1A43 = foundation.electrical.elements.resistor(R={30,'Ohm'});
+        R_R1A44 = foundation.electrical.elements.resistor(R={10,'Ohm'});
+        R_R1A45 = foundation.electrical.elements.resistor(R={10,'Ohm'});
+        R_R2 = foundation.electrical.elements.resistor(R={10e-3,'Ohm'});
+        R_R21 = foundation.electrical.elements.resistor(R={1e3,'Ohm'});
+        R_R211 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R225 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R226 = foundation.electrical.elements.resistor(R={30,'Ohm'});
+        R_R245 = foundation.electrical.elements.resistor(R={(4.5*1000),'Ohm'});
+        R_R246 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R247 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R248 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R249 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R25 = foundation.electrical.elements.resistor(R={1e9,'Ohm'});
+        R_R250 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R251 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R252 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R253 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R26 = foundation.electrical.elements.resistor(R={1e9,'Ohm'});
+        R_R27 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R28 = foundation.electrical.elements.resistor(R={1e-3,'Ohm'});
+        R_R29 = foundation.electrical.elements.resistor(R={1e3,'Ohm'});
+        R_R2A = foundation.electrical.elements.resistor(R={20e3,'Ohm'});
+        R_R2A1 = foundation.electrical.elements.resistor(R={10,'Ohm'});
+        R_R2A16 = foundation.electrical.elements.resistor(R={0.542,'Ohm'});
+        R_R2A17 = foundation.electrical.elements.resistor(R={482.2,'Ohm'});
+        R_R2A18 = foundation.electrical.elements.resistor(R={482.2,'Ohm'});
+        R_R2A36 = foundation.electrical.elements.resistor(R={0.85,'Ohm'});
+        R_R2A37 = foundation.electrical.elements.resistor(R={30.1,'Ohm'});
+        R_R2A40 = foundation.electrical.elements.resistor(R={0.7,'Ohm'});
+        R_R2A41 = foundation.electrical.elements.resistor(R={10,'Ohm'});
+        R_R2A42 = foundation.electrical.elements.resistor(R={0.363,'Ohm'});
+        R_R2A43 = foundation.electrical.elements.resistor(R={0.363,'Ohm'});
+        R_R3 = foundation.electrical.elements.resistor(R={(2.3*1000000),'Ohm'});
+        R_R30 = foundation.electrical.elements.resistor(R={1e-3,'Ohm'});
+        R_R31 = foundation.electrical.elements.resistor(R={1e3,'Ohm'});
+        R_R32 = foundation.electrical.elements.resistor(R={1e3,'Ohm'});
+        R_R33 = foundation.electrical.elements.resistor(R={1e-3,'Ohm'});
+        R_R34 = foundation.electrical.elements.resistor(R={1e3,'Ohm'});
+        R_R4 = foundation.electrical.elements.resistor(R={(2.3*1000000),'Ohm'});
+        R_R6 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R60 = foundation.electrical.elements.resistor(R={1,'Ohm'});
+        R_R8 = foundation.electrical.elements.resistor(R={1e3,'Ohm'});
+        R_R81 = foundation.electrical.elements.resistor(R={1e9,'Ohm'});
+        R_R83 = foundation.electrical.elements.resistor(R={1e9,'Ohm'});
+        R_R9 = foundation.electrical.elements.resistor(R={1e-3,'Ohm'});
+        R_RDUMMY = foundation.electrical.elements.resistor(R={140,'Ohm'});
+        R_RX = foundation.electrical.elements.resistor(R={1400,'Ohm'});
+        R_R_VIMON = foundation.electrical.elements.resistor(R={100,'Ohm'});
+        R_R_VOUT_S = foundation.electrical.elements.resistor(R={100,'Ohm'});
+        V_VCM_MAX = ee.sources.voltage_source(dc_voltage={-0.4,'V'});
+        V_VCM_MIN = ee.sources.voltage_source(dc_voltage={1.1,'V'});
+        X_ESD_OUT = my_library.esd_out_opa855();
+        X_E_N = my_library.vnse_opa855();
+        X_H3 = my_library.ss_08_op_amp_complete_h3_opa855();
+        X_IQ_N = my_library.iq_src_opa855();
+        X_IQ_P = my_library.iq_src_opa855();
+        X_I_NP1 = my_library.femt_opa855();
+        X_S1 = my_library.ss_08_op_amp_complete_s1_opa855();
+        X_S2 = my_library.ss_08_op_amp_complete_s2_opa855();
+        X_U1 = my_library.femt_opa855();
+        X_U2 = my_library.aol_1_opa855();
+        X_U3 = my_library.aol_2_opa855();
+        X_U5 = my_library.clawp_opa855();
+        X_U6 = my_library.clawn_opa855();
+        X_VCM_CLAMP = my_library.vcm_clamp_opa855();
+        X_VOS_DRIFT = my_library.vos_drift_opa855();
+        X_VOS_VS_VCM = my_library.vos_vs_vcm_opa855();
+    end
+
+    connections
+        connect(C_C1A.p,n1492098);
+        connect(C_C1A.n,n1492108);
+        connect(C_C1A1.p,mid);
+        connect(C_C1A1.n,n1492376);
+        connect(C_C1A15.p,n1483677);
+        connect(C_C1A15.n,n1483687);
+        connect(C_C1A16.p,psrrp);
+        connect(C_C1A16.n,n1481259);
+        connect(C_C1A17.p,n1483713);
+        connect(C_C1A17.n,psrrn);
+        connect(C_C1A35.p,n1461236);
+        connect(C_C1A35.n,n1461246);
+        connect(C_C1A36.p,n1461252);
+        connect(C_C1A36.n,cmrr);
+        connect(C_C1A39.p,n1481243);
+        connect(C_C1A39.n,n1481253);
+        connect(C_C1A40.p,n1483693);
+        connect(C_C1A40.n,n1483703);
+        connect(C_C1A41.p,n1534615);
+        connect(C_C1A41.n,n1534625);
+        connect(C_C1A42.p,mid);
+        connect(C_C1A42.n,n1534887);
+        connect(C_C1A43.p,n1541593);
+        connect(C_C1A43.n,n1541603);
+        connect(C_C33.p,n406634);
+        connect(C_C33.n,*);
+        connect(C_C34.p,n317950);
+        connect(C_C34.n,*);
+        connect(C_C35.p,n406794);
+        connect(C_C35.n,*);
+        connect(C_C44.p,n1446217);
+        connect(C_C44.n,mid);
+        connect(C_C47.p,mid);
+        connect(C_C47.n,clamp);
+        connect(C_C7.p,n31014);
+        connect(C_C7.n,mid);
+        connect(C_C8.p,mid);
+        connect(C_C8.n,n35813);
+        connect(C_C9.p,mid);
+        connect(C_C9.n,n38096);
+        connect(C_C_CMN.p,mid);
+        connect(C_C_CMN.n,esdn);
+        connect(C_C_CMN1.p,esdn);
+        connect(C_C_CMN1.n,esdp);
+        connect(C_C_CMP.p,esdp);
+        connect(C_C_CMP.n,mid);
+        connect(C_C_VIMON.p,mid);
+        connect(C_C_VIMON.n,vimon);
+        connect(C_C_VOUT_S.p,mid);
+        connect(C_C_VOUT_S.n,vout_s);
+        connect(I_I_B.p,n06456);
+        connect(I_I_B.n,mid);
+        connect(I_I_OS.p,esdn);
+        connect(I_I_OS.n,mid);
+        connect(I_I_Q.p,vcc);
+        connect(I_I_Q.n,vee);
+        connect(L_L1.p,n1446199);
+        connect(L_L1.n,n1446217);
+        connect(L_L2.p,psrrp);
+        connect(L_L2.n,n1490067);
+        connect(R_R1.p,esdp);
+        connect(R_R1.n,in_);
+        connect(R_R10.p,esdn);
+        connect(R_R10.n,n11991);
+        connect(R_R107.p,vcc_b);
+        connect(R_R107.n,*);
+        connect(R_R108.p,n317950);
+        connect(R_R108.n,*);
+        connect(R_R109.p,vee_b);
+        connect(R_R109.n,*);
+        connect(R_R110.p,vcc_b);
+        connect(R_R110.n,n406634);
+        connect(R_R111.p,n406634);
+        connect(R_R111.n,n317950);
+        connect(R_R112.p,n317950);
+        connect(R_R112.n,n406794);
+        connect(R_R113.p,n406794);
+        connect(R_R113.n,vee_b);
+        connect(R_R146.p,n1461236);
+        connect(R_R146.n,mid);
+        connect(R_R147.p,n1461252);
+        connect(R_R147.n,mid);
+        connect(R_R148.p,n1483713);
+        connect(R_R148.n,mid);
+        connect(R_R162.p,esdn);
+        connect(R_R162.n,esdp);
+        connect(R_R1A.p,n1492108);
+        connect(R_R1A.n,n1492098);
+        connect(R_R1A1.p,n1492126);
+        connect(R_R1A1.n,n1492118);
+        connect(R_R1A14.p,n1461236);
+        connect(R_R1A14.n,n1461246);
+        connect(R_R1A15.p,n1461252);
+        connect(R_R1A15.n,cmrr);
+        connect(R_R1A16.p,psrrp);
+        connect(R_R1A16.n,mid);
+        connect(R_R1A17.p,n1483693);
+        connect(R_R1A17.n,n1483703);
+        connect(R_R1A18.p,n1483713);
+        connect(R_R1A18.n,psrrn);
+        connect(R_R1A40.p,n1481243);
+        connect(R_R1A40.n,n1481253);
+        connect(R_R1A41.p,n1490067);
+        connect(R_R1A41.n,n1481259);
+        connect(R_R1A42.p,n1483677);
+        connect(R_R1A42.n,n1483687);
+        connect(R_R1A43.p,n1534645);
+        connect(R_R1A43.n,n1534635);
+        connect(R_R1A44.p,n1534625);
+        connect(R_R1A44.n,n1534615);
+        connect(R_R1A45.p,n1541603);
+        connect(R_R1A45.n,n1541593);
+        connect(R_R2.p,esdn);
+        connect(R_R2.n,in__1);
+        connect(R_R21.p,n11984);
+        connect(R_R21.n,n25816);
+        connect(R_R211.p,mid);
+        connect(R_R211.n,n1254860);
+        connect(R_R225.p,mid);
+        connect(R_R225.n,n1446199);
+        connect(R_R226.p,mid);
+        connect(R_R226.n,n1446217);
+        connect(R_R245.p,vcc);
+        connect(R_R245.n,vee);
+        connect(R_R246.p,n1481243);
+        connect(R_R246.n,mid);
+        connect(R_R247.p,n1481259);
+        connect(R_R247.n,mid);
+        connect(R_R248.p,n1483677);
+        connect(R_R248.n,mid);
+        connect(R_R249.p,n1483693);
+        connect(R_R249.n,mid);
+        connect(R_R25.p,mid);
+        connect(R_R25.n,n28602);
+        connect(R_R250.p,mid);
+        connect(R_R250.n,n1492098);
+        connect(R_R251.p,mid);
+        connect(R_R251.n,n1534615);
+        connect(R_R252.p,mid);
+        connect(R_R252.n,n1534635);
+        connect(R_R253.p,mid);
+        connect(R_R253.n,n1541593);
+        connect(R_R26.p,n30136);
+        connect(R_R26.n,mid);
+        connect(R_R27.p,mid);
+        connect(R_R27.n,n30913);
+        connect(R_R28.p,n31014);
+        connect(R_R28.n,n30913);
+        connect(R_R29.p,n35675);
+        connect(R_R29.n,vcc_b);
+        connect(R_R2A.p,mid);
+        connect(R_R2A.n,n1492108);
+        connect(R_R2A1.p,n1492376);
+        connect(R_R2A1.n,n1492126);
+        connect(R_R2A16.p,n1483687);
+        connect(R_R2A16.n,mid);
+        connect(R_R2A17.p,n1483703);
+        connect(R_R2A17.n,mid);
+        connect(R_R2A18.p,psrrn);
+        connect(R_R2A18.n,mid);
+        connect(R_R2A36.p,n1461246);
+        connect(R_R2A36.n,mid);
+        connect(R_R2A37.p,cmrr);
+        connect(R_R2A37.n,mid);
+        connect(R_R2A40.p,n1481253);
+        connect(R_R2A40.n,mid);
+        connect(R_R2A41.p,n1534887);
+        connect(R_R2A41.n,n1534645);
+        connect(R_R2A42.p,mid);
+        connect(R_R2A42.n,n1534625);
+        connect(R_R2A43.p,mid);
+        connect(R_R2A43.n,n1541603);
+        connect(R_R3.p,mid);
+        connect(R_R3.n,esdp);
+        connect(R_R30.p,n35813);
+        connect(R_R30.n,n35675);
+        connect(R_R31.p,vcc_clp);
+        connect(R_R31.n,mid);
+        connect(R_R32.p,n38050);
+        connect(R_R32.n,vee_b);
+        connect(R_R33.p,n38096);
+        connect(R_R33.n,n38050);
+        connect(R_R34.p,vee_clp);
+        connect(R_R34.n,mid);
+        connect(R_R4.p,esdn);
+        connect(R_R4.n,mid);
+        connect(R_R6.p,mid);
+        connect(R_R6.n,n1492118);
+        connect(R_R60.p,mid);
+        connect(R_R60.n,aolnet);
+        connect(R_R8.p,n10561);
+        connect(R_R8.n,n10570);
+        connect(R_R81.p,mid);
+        connect(R_R81.n,n110431);
+        connect(R_R83.p,mid);
+        connect(R_R83.n,n112292);
+        connect(R_R9.p,n10570);
+        connect(R_R9.n,n11984);
+        connect(R_RDUMMY.p,mid);
+        connect(R_RDUMMY.n,zo);
+        connect(R_RX.p,zo);
+        connect(R_RX.n,n1254860);
+        connect(R_R_VIMON.p,vimon);
+        connect(R_R_VIMON.n,n110431);
+        connect(R_R_VOUT_S.p,vout_s);
+        connect(R_R_VOUT_S.n,n112292);
+        connect(V_VCM_MAX.p,n30136);
+        connect(V_VCM_MAX.n,vcc_b);
+        connect(V_VCM_MIN.p,n28602);
+        connect(V_VCM_MIN.n,vee_b);
+        connect(X_ESD_OUT.out,out);
+        connect(X_ESD_OUT.vcc,vcc);
+        connect(X_ESD_OUT.vee,vee);
+        connect(X_E_N.node_1,esdp);
+        connect(X_E_N.node_2,n06456);
+        connect(X_H3.node_1,out);
+        connect(X_H3.node_2,zo);
+        connect(X_H3.node_3,n110431);
+        connect(X_H3.node_4,mid);
+        connect(X_IQ_N.vc_,mid);
+        connect(X_IQ_N.vc__1,vimon);
+        connect(X_IQ_N.iout_,mid);
+        connect(X_IQ_N.iout__1,vee);
+        connect(X_IQ_P.vc_,vimon);
+        connect(X_IQ_P.vc__1,mid);
+        connect(X_IQ_P.iout_,vcc);
+        connect(X_IQ_P.iout__1,mid);
+        connect(X_I_NP1.node_1,esdn);
+        connect(X_I_NP1.node_2,mid);
+        connect(X_S1.node_1,out);
+        connect(X_S1.node_2,vcc_clp);
+        connect(X_S1.node_3,clamp);
+        connect(X_S1.node_4,mid);
+        connect(X_S2.node_1,vee_clp);
+        connect(X_S2.node_2,out);
+        connect(X_S2.node_3,clamp);
+        connect(X_S2.node_4,mid);
+        connect(X_U1.node_1,mid);
+        connect(X_U1.node_2,n06456);
+        connect(X_U2.vc_,n31014);
+        connect(X_U2.vc__1,n11991);
+        connect(X_U2.iout_,aolnet);
+        connect(X_U2.iout__1,mid);
+        connect(X_U3.vc_,aolnet);
+        connect(X_U3.vc__1,mid);
+        connect(X_U3.iout_,clamp);
+        connect(X_U3.iout__1,mid);
+        connect(X_U5.vc_,vimon);
+        connect(X_U5.vc__1,mid);
+        connect(X_U5.iout_,n35675);
+        connect(X_U5.iout__1,vcc_b);
+        connect(X_U6.vc_,vimon);
+        connect(X_U6.vc__1,mid);
+        connect(X_U6.iout_,vee_b);
+        connect(X_U6.iout__1,n38050);
+        connect(X_VCM_CLAMP.vin_,n25816);
+        connect(X_VCM_CLAMP.vin__1,mid);
+        connect(X_VCM_CLAMP.iout_,n30913);
+        connect(X_VCM_CLAMP.iout__1,mid);
+        connect(X_VCM_CLAMP.vp_,n30136);
+        connect(X_VCM_CLAMP.vp__1,n28602);
+        connect(X_VOS_DRIFT.vos_,n749288);
+        connect(X_VOS_DRIFT.vos__1,n06456);
+        connect(X_VOS_VS_VCM.v_,n10561);
+        connect(X_VOS_VS_VCM.v__1,n749288);
+        connect(X_VOS_VS_VCM.ref_,vcc);
+        connect(X_VOS_VS_VCM.ref__1,vee);
+    end
+
+    branches
+        E_E3: n112292.i -> mid.i;
+        E_E6: mid.i -> *;
+        G_G1: n1492098.i -> mid.i;
+        G_G111: n1461252.i -> mid.i;
+        G_G114: n1481243.i -> mid.i;
+        G_G115: n1481259.i -> mid.i;
+        G_G116: n1483677.i -> mid.i;
+        G_G117: n1534615.i -> mid.i;
+        G_G118: n1534635.i -> mid.i;
+        G_G119: n1541593.i -> mid.i;
+        G_G12: n1446199.i -> mid.i;
+        G_G2: n10570.i -> n10561.i;
+        G_G36: vcc_b.i -> *;
+        G_G37: vee_b.i -> *;
+        G_G4: n1254860.i -> mid.i;
+        G_G5: n1492118.i -> mid.i;
+        G_G6: n25816.i -> n11984.i;
+        G_G76: n1461236.i -> mid.i;
+        G_G77: n1483693.i -> mid.i;
+        G_G78: n1483713.i -> mid.i;
+        G_G8: vcc_clp.i -> mid.i;
+        G_G9: vee_clp.i -> mid.i;
+    end
+
+    equations
+        value(n112292.v-mid.v,'V') == (1)*value(out.v-mid.v,'V');
+        value(mid.v,'V') == (1)*value(n317950.v,'V');
+        value(G_G1,'A') == (-1.5)*value(n1446217.v-zo.v,'V');
+        value(G_G111,'A') == (333)*value(n1461246.v-mid.v,'V');
+        value(G_G114,'A') == (0.716)*value(vcc_b.v-mid.v,'V');
+        value(G_G115,'A') == (4)*value(n1481253.v-mid.v,'V');
+        value(G_G116,'A') == (1.578)*value(vee_b.v-mid.v,'V');
+        value(G_G117,'A') == (-28)*value(n1492126.v-mid.v,'V');
+        value(G_G118,'A') == (-1)*value(n1534625.v-mid.v,'V');
+        value(G_G119,'A') == (-28)*value(n1534645.v-mid.v,'V');
+        value(G_G12,'A') == (-1)*value(clamp.v-mid.v,'V');
+        value(G_G2,'A') == (-1e-3)*value(cmrr.v-mid.v,'V');
+        value(G_G36,'A') == (-1)*value(vcc.v,'V');
+        value(G_G37,'A') == (-1)*value(vee.v,'V');
+        value(G_G4,'A') == (-114)*value(n1541603.v-mid.v,'V');
+        value(G_G5,'A') == (-1)*value(n1492108.v-mid.v,'V');
+        value(G_G6,'A') == (-1e-3)*value(psrrp.v-psrrn.v,'V');
+        value(G_G76,'A') == (0.117)*value(esdp.v-mid.v,'V');
+        value(G_G77,'A') == (21.74)*value(n1483687.v-mid.v,'V');
+        value(G_G78,'A') == (21.74)*value(n1483703.v-mid.v,'V');
+        value(G_G8,'A') == (-1e-3)*value(n35813.v-mid.v,'V');
+        value(G_G9,'A') == (-1e-3)*value(n38096.v-mid.v,'V');
+    end
+
+end

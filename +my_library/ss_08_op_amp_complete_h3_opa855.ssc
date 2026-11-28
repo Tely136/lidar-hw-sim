@@ -1,0 +1,38 @@
+component ss_08_op_amp_complete_h3_opa855
+% ss_08_op_amp_complete_h3_opa855
+% Component automatically generated from a SPICE netlist for subcircuit SS_08_OP_AMP_COMPLETE_H3_OPA855.
+%   MATLAB version: 26.2.
+%   Simscape Electrical version: 26.2.
+%   Simscape code generated on: 23-Nov-2026 17:10:09
+
+
+
+    nodes
+        node_1 = foundation.electrical.electrical; % node_1
+        node_2 = foundation.electrical.electrical; % node_2
+        node_3 = foundation.electrical.electrical; % node_3
+        node_4 = foundation.electrical.electrical; % node_4
+    end
+
+    variables
+        H_H3 = {value={0,'A'},priority=priority.none};
+    end
+
+    components(ExternalAccess=observe)
+        VH_H3 = ee.sources.voltage_source(dc_voltage={0,'V'});
+    end
+
+    connections
+        connect(VH_H3.p,node_1);
+        connect(VH_H3.n,node_2);
+    end
+
+    branches
+        H_H3: node_3.i -> node_4.i;
+    end
+
+    equations
+        value(node_3.v-node_4.v,'V') == (-1e3)*value(VH_H3.i,'A');
+    end
+
+end

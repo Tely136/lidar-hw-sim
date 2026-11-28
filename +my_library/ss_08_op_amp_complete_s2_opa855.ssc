@@ -1,0 +1,32 @@
+component ss_08_op_amp_complete_s2_opa855
+% ss_08_op_amp_complete_s2_opa855
+% Component automatically generated from a SPICE netlist for subcircuit SS_08_OP_AMP_COMPLETE_S2_OPA855.
+%   MATLAB version: 26.2.
+%   Simscape Electrical version: 26.2.
+%   Simscape code generated on: 23-Nov-2026 17:10:10
+
+
+
+    nodes
+        node_1 = foundation.electrical.electrical; % node_1
+        node_2 = foundation.electrical.electrical; % node_2
+        node_3 = foundation.electrical.electrical; % node_3
+        node_4 = foundation.electrical.electrical; % node_4
+    end
+
+    components(ExternalAccess=observe)
+        S_S2 = ee.additional.spice_passives.vswitch(SWITCH_model=1,VOFF={-0.4,'V'},VON={0.8,'V'},ROFF_res={20000,'Ohm'}, ...
+            RON={0.001,'Ohm'});
+        RS_S2 = foundation.electrical.elements.resistor(R={(1*1000000000),'Ohm'});
+    end
+
+    connections
+        connect(S_S2.p2,node_3);
+        connect(S_S2.n2,node_4);
+        connect(S_S2.p1,node_1);
+        connect(S_S2.n1,node_2);
+        connect(RS_S2.p,node_1);
+        connect(RS_S2.n,node_2);
+    end
+
+end

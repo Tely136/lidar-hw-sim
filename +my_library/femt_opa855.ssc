@@ -1,0 +1,127 @@
+component femt_opa855
+% femt_opa855
+% Component automatically generated from a SPICE netlist for subcircuit FEMT_OPA855.
+%   MATLAB version: 26.2.
+%   Simscape Electrical version: 26.2.
+%   Simscape code generated on: 23-Nov-2026 17:10:12
+%
+% The subcircuit2ssc function does not support these SPICE parameters:
+%    D1: kf = simscape.function.powerRational(simscape.function.abs(flwf, crossZero), 0.5, 1, 0, aWarning)/1e11
+%    D2: kf = simscape.function.powerRational(simscape.function.abs(flwf, crossZero), 0.5, 1, 0, aWarning)/1e11
+% Implement them manually to achieve complete
+% functionality. Refer to the documentation page of the blocks relevant to
+% your conversion inside the Simscape Electrical Additional Components
+% library.
+
+
+
+    nodes
+        node_1 = foundation.electrical.electrical; % node_1
+        node_2 = foundation.electrical.electrical; % node_2
+    end
+
+    nodes(Access=protected, ExternalAccess=none)
+        node_7 = foundation.electrical.electrical;
+        node_8 = foundation.electrical.electrical;
+        node_3 = foundation.electrical.electrical;
+        node_6 = foundation.electrical.electrical;
+        node_4 = foundation.electrical.electrical;
+        node_5 = foundation.electrical.electrical;
+    end
+
+    annotations
+        UILayout = [
+            UIGroup('Smoothing functions', ...
+                    specifySmoothValues, aWarning, crossZero)
+                   ]
+    end
+
+    parameters
+        specifySmoothValues = ee.enum.include.no;    % Specify function smooth parameters
+    end
+
+    parameters(ExternalAccess=none)
+        aWarning = ee.enum.include.no;    % Include warning
+        crossZero = ee.enum.include.no;    % Zero crossing for abs(x) and sign(x)
+    end
+
+    if specifySmoothValues == ee.enum.include.yes
+        annotations
+            [aWarning, crossZero] : ExternalAccess=modify;
+        end
+    end
+
+    parameters(Access=private,ExternalAccess=none)
+        flwf = {1000, '1'};
+        nlff = {35000, '1'};
+        nvrf = {2500, '1'};
+        glff = simscape.function.powerRational(simscape.function.abs(flwf, crossZero), 0.25, 1, 0, aWarning)*nlff/1164;
+        rnvf = 1.184*simscape.function.powerRational(simscape.function.abs(nvrf, crossZero), 2, 1, 0, aWarning);
+    end
+
+    variables
+        E1 = {value={0,'A'},priority=priority.none};
+        E2 = {value={0,'A'},priority=priority.none};
+        G1 = {value={0,'A'},priority=priority.none};
+    end
+
+    components(ExternalAccess=observe)
+        I1 = ee.sources.current_source(dc_current={-(10e-3),'A'});
+        I2 = ee.sources.current_source(dc_current={-(10e-3),'A'});
+        D1 = ee.additional.spice_semiconductors.spice_diode(AREA={1,'m^2'},SCALE={1,'1'},IS={1e-16,'A/m^2'},IKF={Inf,'A/m^2'}, ...
+            ISR={0,'A/m^2'},N={1,'1'},NR={2,'1'},M={0.5,'1'},VJ={1,'V'},RS={1e-12,'Ohm*m^2'},C_param={2,'1'},CJO={0,'F/m^2'}, ...
+            FC={0.5,'1'},TT={0,'s'},RevBrk={2,'1'},BV={Inf,'V'},IBV={1e-10,'A/m^2'},IBVL={1e-10,'A/m^2'},NBV={1,'1'}, ...
+            NBVL={1,'1'},XTI={3,'1'},EG={1.11,'eV'},TIKF={0,'K^-1'},TRS1={0,'K^-1'},TRS2={0,'K^-2'},TBV1={0,'K^-1'}, ...
+            TBV2={0,'K^-2'});
+        D2 = ee.additional.spice_semiconductors.spice_diode(AREA={1,'m^2'},SCALE={1,'1'},IS={1e-16,'A/m^2'},IKF={Inf,'A/m^2'}, ...
+            ISR={0,'A/m^2'},N={1,'1'},NR={2,'1'},M={0.5,'1'},VJ={1,'V'},RS={1e-12,'Ohm*m^2'},C_param={2,'1'},CJO={0,'F/m^2'}, ...
+            FC={0.5,'1'},TT={0,'s'},RevBrk={2,'1'},BV={Inf,'V'},IBV={1e-10,'A/m^2'},IBVL={1e-10,'A/m^2'},NBV={1,'1'}, ...
+            NBVL={1,'1'},XTI={3,'1'},EG={1.11,'eV'},TIKF={0,'K^-1'},TRS1={0,'K^-1'},TRS2={0,'K^-2'},TBV1={0,'K^-1'}, ...
+            TBV2={0,'K^-2'});
+        R1 = foundation.electrical.elements.resistor(R={1e9,'Ohm'});
+        R2 = foundation.electrical.elements.resistor(R={1e9,'Ohm'});
+        R3 = foundation.electrical.elements.resistor(R={1e9,'Ohm'});
+        R4 = foundation.electrical.elements.resistor(R={rnvf,'Ohm'});
+        R5 = foundation.electrical.elements.resistor(R={rnvf,'Ohm'});
+        R6 = foundation.electrical.elements.resistor(R={1e9,'Ohm'});
+        R7 = foundation.electrical.elements.resistor(R={1e9,'Ohm'});
+    end
+
+    connections
+        connect(I1.p,*);
+        connect(I1.n,node_7);
+        connect(I2.p,*);
+        connect(I2.n,node_8);
+        connect(D1.p,node_7);
+        connect(D1.n,*);
+        connect(D2.p,node_8);
+        connect(D2.n,*);
+        connect(R1.p,node_3);
+        connect(R1.n,*);
+        connect(R2.p,node_3);
+        connect(R2.n,*);
+        connect(R3.p,node_3);
+        connect(R3.n,node_6);
+        connect(R4.p,node_5);
+        connect(R4.n,*);
+        connect(R5.p,node_5);
+        connect(R5.n,*);
+        connect(R6.p,node_3);
+        connect(R6.n,node_4);
+        connect(R7.p,node_4);
+        connect(R7.n,*);
+    end
+
+    branches
+        E1: node_3.i -> node_6.i;
+        E2: node_6.i -> node_4.i;
+        G1: node_1.i -> node_2.i;
+    end
+
+    equations
+        value(node_3.v-node_6.v,'V') == (glff)*value(node_7.v-node_8.v,'V');
+        value(node_6.v-node_4.v,'V') == (10)*value(node_5.v,'V');
+        value(G1,'A') == (1e-6)*value(node_3.v-node_4.v,'V');
+    end
+
+end

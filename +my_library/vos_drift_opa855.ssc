@@ -1,0 +1,44 @@
+component vos_drift_opa855
+% vos_drift_opa855
+% Component automatically generated from a SPICE netlist for subcircuit VOS_DRIFT_OPA855.
+%   MATLAB version: 26.2.
+%   Simscape Electrical version: 26.2.
+%   Simscape code generated on: 23-Nov-2026 17:10:14
+
+
+
+    nodes
+        vos_ = foundation.electrical.electrical; % vos_
+        vos__1 = foundation.electrical.electrical; % vos__1
+    end
+
+    annotations
+        UILayout = [
+            UIGroup('Main', ...
+                    temp)
+                   ]
+    end
+
+    parameters
+        temp = {27, '1'};
+    end
+
+    parameters(Access=private,ExternalAccess=none)
+        dc = {-0.0004, '1'};
+        pol = {1, '1'};
+        drift = {2e-05, '1'};
+    end
+
+    variables
+        E1 = {value={0,'A'},priority=priority.none};
+    end
+
+    branches
+        E1: vos_.i -> vos__1.i;
+    end
+
+    equations
+        value(vos_.v-vos__1.v,'V') == dc+pol*drift*(temp-27);
+    end
+
+end

@@ -1,0 +1,52 @@
+component clawp_opa855
+% clawp_opa855
+% Component automatically generated from a SPICE netlist for subcircuit CLAWP_OPA855.
+%   MATLAB version: 26.2.
+%   Simscape Electrical version: 26.2.
+%   Simscape code generated on: 23-Nov-2026 17:10:12
+
+
+
+    nodes
+        vc_ = foundation.electrical.electrical; % vc_
+        vc__1 = foundation.electrical.electrical; % vc__1
+        iout_ = foundation.electrical.electrical; % iout_
+        iout__1 = foundation.electrical.electrical; % iout__1
+    end
+
+    annotations
+        UILayout = [
+            UIGroup('Smoothing functions', ...
+                    specifySmoothValues, crossZero)
+                   ]
+    end
+
+    parameters
+        specifySmoothValues = ee.enum.include.no;    % Specify function smooth parameters
+    end
+
+    parameters(ExternalAccess=none)
+        crossZero = ee.enum.include.no;    % Zero crossing for abs(x) and sign(x)
+    end
+
+    if specifySmoothValues == ee.enum.include.yes
+        annotations
+            [crossZero] : ExternalAccess=modify;
+        end
+    end
+
+    variables
+        G1 = {value={0,'A'},priority=priority.none};
+    end
+
+    branches
+        G1: iout_.i -> iout__1.i;
+    end
+
+    equations
+        value(G1,'A') == simscape.tablelookup([0,6.1,15.2,27.1,42.8,60.7,97.11,106.7,112.2,120.1],[7.88e-4,8.68e-4, ...
+            9.53e-4,1.04e-3,1.16e-3,1.29e-3,1.66e-3,1.81e-3,1.99e-3,3.40e-3],simscape.function.abs(value(vc_.v-vc__1.v,'V'),  ...
+            crossZero),interpolation=linear,extrapolation=nearest);
+    end
+
+end

@@ -1,0 +1,43 @@
+component vos_vs_vcm_opa855
+% vos_vs_vcm_opa855
+% Component automatically generated from a SPICE netlist for subcircuit VOS_VS_VCM_OPA855.
+%   MATLAB version: 26.2.
+%   Simscape Electrical version: 26.2.
+%   Simscape code generated on: 23-Nov-2026 17:10:14
+
+
+
+    nodes
+        v_ = foundation.electrical.electrical; % v_
+        v__1 = foundation.electrical.electrical; % v__1
+        ref_ = foundation.electrical.electrical; % ref_
+        ref__1 = foundation.electrical.electrical; % ref__1
+    end
+
+    nodes(Access=protected, ExternalAccess=none)
+        node_1 = foundation.electrical.electrical;
+    end
+
+    variables
+        E1 = {value={0,'A'},priority=priority.none};
+    end
+
+    components(ExternalAccess=observe)
+        V1 = ee.sources.voltage_source(dc_voltage={0,'V'});
+    end
+
+    connections
+        connect(V1.p,node_1);
+        connect(V1.n,v__1);
+    end
+
+    branches
+        E1: v_.i -> node_1.i;
+    end
+
+    equations
+        value(v_.v-node_1.v,'V') == simscape.tablelookup([0.35,0.4,0.55,0.65,0.75,0.85,1],[450e-6,435e-6,275e-6, ...
+            150e-6,75e-6,25e-6,0],(value(ref_.v-v__1.v,'V')),interpolation=linear,extrapolation=nearest);
+    end
+
+end

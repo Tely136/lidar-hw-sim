@@ -1,0 +1,58 @@
+component vcm_clamp_opa855
+% vcm_clamp_opa855
+% Component automatically generated from a SPICE netlist for subcircuit VCM_CLAMP_OPA855.
+%   MATLAB version: 26.2.
+%   Simscape Electrical version: 26.2.
+%   Simscape code generated on: 23-Nov-2026 17:10:13
+
+
+
+    nodes
+        vin_ = foundation.electrical.electrical; % vin_
+        vin__1 = foundation.electrical.electrical; % vin__1
+        iout_ = foundation.electrical.electrical; % iout_
+        iout__1 = foundation.electrical.electrical; % iout__1
+        vp_ = foundation.electrical.electrical; % vp_
+        vp__1 = foundation.electrical.electrical; % vp__1
+    end
+
+    annotations
+        UILayout = [
+            UIGroup('Smoothing functions', ...
+                    specifySmoothValues, smoothEpsilon, smoothN)
+                   ]
+    end
+
+    parameters
+        specifySmoothValues = ee.enum.include.no;    % Specify function smooth parameters
+    end
+
+    parameters(ExternalAccess=none)
+        smoothEpsilon = {0, '1'};    % Epsilon determines the start of the transition and the absolute error of the smoothing function in limit(x, a, b), max(x, y) and min(x, y)
+        smoothN = {1, '1'};    % The order of the smoothing function in limit(x, a, b), max(x, y) and min(x, y), typical n=1
+    end
+
+    if specifySmoothValues == ee.enum.include.yes
+        annotations
+            [smoothEpsilon, smoothN] : ExternalAccess=modify;
+        end
+    end
+
+    parameters(Access=private,ExternalAccess=none)
+        gain = {1, '1'};
+    end
+
+    variables
+        G1 = {value={0,'A'},priority=priority.none};
+    end
+
+    branches
+        G1: iout__1.i -> iout_.i;
+    end
+
+    equations
+        value(G1,'A') == simscape.function.limitm(gain*value(vin_.v-vin__1.v,'V'), value(vp__1.v-vin__1.v,'V'),   ...
+            value(vp_.v-vin__1.v,'V'), smoothN, smoothEpsilon);
+    end
+
+end

@@ -1,0 +1,33 @@
+component iq_src_opa855
+% iq_src_opa855
+% Component automatically generated from a SPICE netlist for subcircuit IQ_SRC_OPA855.
+%   MATLAB version: 26.2.
+%   Simscape Electrical version: 26.2.
+%   Simscape code generated on: 23-Nov-2026 17:10:13
+
+
+
+    nodes
+        vc_ = foundation.electrical.electrical; % vc_
+        vc__1 = foundation.electrical.electrical; % vc__1
+        iout_ = foundation.electrical.electrical; % iout_
+        iout__1 = foundation.electrical.electrical; % iout__1
+    end
+
+    parameters(Access=private,ExternalAccess=none)
+        gain = {0.001, '1'};
+    end
+
+    variables
+        G1 = {value={0,'A'},priority=priority.none};
+    end
+
+    branches
+        G1: iout_.i -> iout__1.i;
+    end
+
+    equations
+        value(G1,'A') == (if  (value(vc_.v-vc__1.v,'V')<=0), 0 else gain*value(vc_.v-vc__1.v,'V')  end);
+    end
+
+end
