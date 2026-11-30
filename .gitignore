@@ -1,0 +1,16 @@
+# OrCAD Capture backup files
+*.[dD][bB][kK]
+*.[oO][pP][jJ].[lL][cC][kK]
+
+# Generated PSpice netlists and simulation results.
+# Keep profiles (.sim), probe settings (.prb), and project libraries.
+**/*-[pP][sS][pP][iI][cC][eE][fF][iI][lL][eE][sS]/**/*.[aA][lL][sS]
+**/*-[pP][sS][pP][iI][cC][eE][fF][iI][lL][eE][sS]/**/*.[nN][eE][tT]
+**/*-[pP][sS][pP][iI][cC][eE][fF][iI][lL][eE][sS]/**/*.[cC][iI][rR]
+**/*-[pP][sS][pP][iI][cC][eE][fF][iI][lL][eE][sS]/**/*.[dD][aA][tT]
+**/*-[pP][sS][pP][iI][cC][eE][fF][iI][lL][eE][sS]/**/*.[oO][uU][tT]
+**/*-[pP][sS][pP][iI][cC][eE][fF][iI][lL][eE][sS]/**/*.1[oO][pP]
+
+# Windows metadata
+Thumbs.db
+Desktop.ini

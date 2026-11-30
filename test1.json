@@ -1,0 +1,28 @@
+{
+		"Opj": ".\\pspice_projects\\test1.opj",
+		"Sim": "C:\\Users\\tely1\\PhD\\lidar-hw-sim\\pspice_projects\\test1-PSpiceFiles\\SCHEMATIC1\\transient.sim",
+		"Net": ".\\pspice_projects\\test1-PSpiceFiles\\SCHEMATIC1\\SCHEMATIC1.net",
+		"Cir": ".\\pspice_projects\\test1-PSpiceFiles\\SCHEMATIC1\\transient_slps_\\transient_slps_.cir",
+		"Out": ".\\pspice_projects\\test1-PSpiceFiles\\SCHEMATIC1\\transient_slps_\\transient_slps_.out",
+		"Dat": ".\\pspice_projects\\test1-PSpiceFiles\\SCHEMATIC1\\transient_slps_\\transient_slps_.dat",
+		"radioCheck": 0,
+		"minStepCheck": 1,
+		"Lib": "C:\\Cadence\\OrCADX_26.1\\tools\\pspice\\library",
+		"Input": [
+				{
+						"Trace": "V1",
+						"PSpiceName": "V_V1"
+				}
+		],
+		"numOfInputs": 1,
+		"Output": [
+				{
+						"Type": "V",
+						"SType": "Net",
+						"Trace": "OUT",
+						"PSpiceName": "OUT"
+				}
+		],
+		"numOfOutputs": 1,
+		"Params": {}
+}
