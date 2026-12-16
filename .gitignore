@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 # OrCAD Capture backup files
 *.[dD][bB][kK]
 *.[oO][pP][jJ].[lL][cC][kK]
@@ -14,3 +15,6 @@
 # Windows metadata
 Thumbs.db
 Desktop.ini
+=======
+/slprj
+>>>>>>> Stashed changes
